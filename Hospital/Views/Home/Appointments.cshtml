@@ -1,0 +1,22 @@
+﻿@model List<Hospital.Models.Appointment>
+<h2>المواعيد</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>اسم المريض</th>
+            <th>اسم الدكتور</th>
+            <th>تاريخ الموعد</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var appointment in Model)
+        {
+            <tr>
+                <td>@appointment.Patient?.Name</td>
+                <td>@appointment.Doctor?.Name</td>
+                <td>@appointment.AppointmentDate.ToString("yyyy-MM-dd HH:mm")</td>
+            </tr>
+        }
+    </tbody>
+</table>
